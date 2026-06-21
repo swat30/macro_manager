@@ -4,12 +4,18 @@
   "description": "Cross-platform keyboard macro manager — chord triggers mapped to chained actions.",
   "private": true,
   "main": "dist/main/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swat30/macro_manager.git"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && npm run copy-assets",
     "copy-assets": "node scripts/copy-assets.js",
     "watch": "tsc -p tsconfig.json --watch",
     "start": "electron ./dist/main/index.js",
-    "dev": "npm run build && npm run start"
+    "dev": "npm run build && npm run start",
+    "package:win": "npm run build && electron-builder --win",
+    "release": "npm run build && electron-builder --win --publish always"
   },
   "dependencies": {
     "@nut-tree-fork/nut-js": "^4.2.6",
@@ -25,6 +31,34 @@
     "@types/node": "^20.14.0",
     "@types/uuid": "^9.0.8",
     "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
     "typescript": "^5.5.0"
+  },
+  "build": {
+    "appId": "com.swat30.macro-manager",
+    "productName": "Macro Manager",
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "macro-config.schema.json",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "swat30",
+      "repo": "macro_manager"
+    }
   }
 }

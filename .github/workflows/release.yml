@@ -1,0 +1,32 @@
+name: Release
+
+# Windows-only for now, matching the project's "validate on one OS first"
+# build sequence (see macro-app-prd.md §9a/§10) — macOS/Linux packaging isn't
+# built or tested yet, so publishing builds for them would be misleading.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Package and publish
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
