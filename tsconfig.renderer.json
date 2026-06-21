@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ES2020",
+    "outDir": "dist/.renderer-tmp",
+    "rootDir": "src"
+  },
+  "include": ["src/renderer/app.ts"],
+  "exclude": []
+}

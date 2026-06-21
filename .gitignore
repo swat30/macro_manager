@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Local app data created at runtime (not part of the repo)
+*.local.json
+
+# Editor/OS cruft
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings (machine-specific, not project source)
+.claude/
