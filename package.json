@@ -58,7 +58,8 @@
     "publish": {
       "provider": "github",
       "owner": "swat30",
-      "repo": "macro_manager"
+      "repo": "macro_manager",
+      "draft": false
     }
   }
 }
